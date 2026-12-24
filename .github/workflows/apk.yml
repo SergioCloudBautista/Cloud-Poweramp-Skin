@@ -1,0 +1,18 @@
+name: APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: unzip -o serchi-skin-v1.zip
+      - run: touch local.properties
+      - run: bash gradlew :poweramp_skin_sample:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serchi-skin
+          path: poweramp_skin_sample/build/outputs/apk/debug/*.apk
