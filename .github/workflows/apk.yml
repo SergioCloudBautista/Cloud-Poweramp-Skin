@@ -9,7 +9,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: unzip -o serchi-skin-v2.zip
+      - run: unzip -o serchi-skin-v3.zip
       - run: touch local.properties
       - run: bash gradlew :poweramp_skin_sample:assembleDebug
       - uses: actions/upload-artifact@v4
